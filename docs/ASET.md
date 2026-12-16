@@ -10,7 +10,7 @@
 
 ## Asal
 
-- Gambar dan ikon berasal dari folder Drive "Case Files" milik tim, lalu dikecilkan ke WebP. Alat pembuatnya: [isi sendiri]
+- Gambar dan ikon berasal dari folder Drive "Case Files" milik tim, lalu dikecilkan ke WebP. Alat pembuatnya: ChatGPT
 - Suara dibuat dari kode (sintesis), bukan rekaman.
 - Font: Inter, Special Elite, dan Caveat dari Google Fonts.
 

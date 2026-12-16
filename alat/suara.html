@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suara · Case Files</title>
+<base href="../">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Special+Elite&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px 16px 60px; background: #1e1f24; color: #ece6da; font: 400 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1, h2 { font-family: "Special Elite", monospace; font-weight: 400; }
+  .baris { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: center; padding: 10px 14px; margin-bottom: 8px; background: #f3ebdd; color: #2b2b2b; border-radius: 6px; }
+  .baris small { display: block; color: #5d574d; }
+  audio { width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Suara Case Files</h1>
+  <h2>Efek</h2>
+  <div id="efek"></div>
+  <h2>Suara latar</h2>
+  <div id="latar"></div>
+</main>
+<script src="assets.js"></script>
+<script>
+  const kapan = {
+    pin: 'Koneksi di Board benar', thud: 'Koneksi atau jawaban salah', stamp: 'Cap nomor kasus dan vonis', flip: 'Kartu baru atau membuka kartu',
+    phone: 'Telepon Day 3 dan Walt Ostrow', key: 'Key fit berhasil', gavel: 'Sidang dan vonis', type: 'Teks briefing', timer: 'Belum dipakai',
+    ok: 'Jawaban benar', enterLibrary: 'Masuk perpustakaan', enterRoom: 'Masuk kamar', enterOutside: 'Tiba di parkiran', enterCar: 'Membuka mobil'
+  };
+  const latar = { rain: 'Layar judul', court: 'Ruang sidang', library: 'Perpustakaan', room: 'Kamar dan interview', outside: 'Parkiran malam', car: 'Mobil Adrian' };
+  function baris(wadah, nama, ket, src, ulang) {
+    const d = document.createElement('div'); d.className = 'baris';
+    const t = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
+    b.textContent = nama; s.textContent = ket || ''; t.append(b, s);
+    const a = document.createElement('audio'); a.controls = true; a.preload = 'none'; a.loop = !!ulang; a.src = src;
+    d.append(t, a); document.getElementById(wadah).append(d);
+  }
+  for (const k of window.ASSETS.soundKeys) baris('efek', k, kapan[k], window.ASSETS.sound(k));
+  for (const k of Object.keys(latar)) baris('latar', k, latar[k], window.ASSETS.loop(k), true);
+  // hanya satu suara yang berbunyi
+  document.addEventListener('play', (e) => document.querySelectorAll('audio').forEach((a) => { if (a !== e.target) a.pause(); }), true);
+</script>
+</body>
+</html>

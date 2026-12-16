@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan gaya · Case Files</title>
+<base href="../">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Special+Elite&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { margin: 0; padding: 24px 16px 60px; background: #1e1f24; color: #ece6da; font: 400 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1, h2 { font-family: "Special Elite", monospace; font-weight: 400; }
+  .warna { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .warna div { border-radius: 8px; overflow: hidden; background: #f3ebdd; color: #2b2b2b; }
+  .warna i { display: block; height: 70px; }
+  .warna span { display: block; padding: 8px 10px; font-size: .85em; }
+  .font p { margin: 4px 0 18px; font-size: 1.6em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Panduan gaya</h1>
+  <h2>Warna</h2>
+  <div class="warna" id="warna"></div>
+  <h2>Font</h2>
+  <div class="font">
+    Judul dan cap: Special Elite<p style="font-family: var(--type)">The Charming Stranger</p>
+    Teks: Inter<p style="font-family: var(--body)">Six days to solve the case.</p>
+    Catatan Rosa: Caveat<p style="font-family: var(--hand)">Rosa's notebook</p>
+  </div>
+</main>
+<script>
+  const nama = { desk: 'Latar meja', 'desk-2': 'Tombol gelap', 'desk-3': 'Garis gelap', paper: 'Kertas', 'paper-2': 'Kertas tua', ink: 'Teks', 'ink-soft': 'Teks tambahan', red: 'Aksi utama dan cap', yellow: 'Penanda', green: 'Benar', amber: 'Waspada', blue: 'Tautan' };
+  const gaya = getComputedStyle(document.documentElement);
+  for (const [k, ket] of Object.entries(nama)) {
+    const v = gaya.getPropertyValue('--' + k).trim();
+    const d = document.createElement('div'), i = document.createElement('i'), s = document.createElement('span');
+    i.style.background = v; s.textContent = ket + ' · --' + k + ' · ' + v;
+    d.append(i, s); document.getElementById('warna').append(d);
+  }
+</script>
+</body>
+</html>

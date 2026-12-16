@@ -576,7 +576,7 @@
       (hasSave ? '<button class="btn big" onclick="G.continueGame()">Continue</button>' : '') +
       '<button class="btn big" onclick="G.settings()">Settings</button>' +
       '</div>' +
-      '<p class="content-note">Content note: no graphic content. Two cases inspired by real investigations. All names, places and characters are fictional.</p>' +
+      '<p class="content-note">Content note: no graphic content. Two cases inspired by real investigations. All names, places and characters are fictional. <a href="credits.html">Credits</a></p>' +
       '</div></main>';
   };
 

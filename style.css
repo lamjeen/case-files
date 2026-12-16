@@ -1001,3 +1001,4 @@ body.dk-dragging, body.dk-dragging * { cursor: grabbing !important; }
 .btn.locked .ui-ico, .qbtn.locked .ui-ico, .bench .ui-ico { box-sizing: content-box; padding: 2px; border-radius: 4px; background: var(--paper-2); }
 .btn.locked { opacity: 1; color: rgba(236, 230, 218, .7); }
 .bench { opacity: 1; }
+.content-note a { color: inherit; padding: 14px 6px; } /* padding makes the small link easy to tap */

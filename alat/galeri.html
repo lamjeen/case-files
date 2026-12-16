@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri aset · Case Files</title>
+<base href="../">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Special+Elite&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px 16px 60px; background: #1e1f24; color: #ece6da; font: 400 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1, h2 { font-family: "Special Elite", monospace; font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+  .grid.lebar { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  figure { margin: 0; padding: 10px; background: #f3ebdd; color: #2b2b2b; border-radius: 6px; text-align: center; }
+  figure img { display: block; width: 100%; height: auto; }
+  figure.rusak { outline: 3px solid #d23c3c; }
+  figcaption { margin-top: 6px; font-size: .8em; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Galeri aset Case A</h1>
+  <p id="jumlah"></p>
+  <div id="isi"></div>
+</main>
+<script src="assets.js"></script>
+<script src="case-a.js"></script>
+<script>
+  const A = window.ASSETS, C = window.CASES.a;
+  const ekspresi = ['Calm', 'Nervous', 'Guarded', 'Hostile', 'Annoyed', 'Relieved', 'Sharp'];
+
+  // satu orang bisa punya beberapa ekspresi; gambar yang sama cukup ditampilkan sekali
+  const potret = new Map();
+  for (const orang of C.people) {
+    for (const mood of ekspresi) {
+      const src = A.portrait(orang.n, mood, 'a');
+      if (src && !potret.has(src)) potret.set(src, orang.n);
+    }
+  }
+  const ikon = new Map();
+  for (const id of Object.keys(C.cards)) {
+    const src = A.icon(C.cards[id].icon, 'a');
+    if (src) ikon.set(src, C.cards[id].icon);
+  }
+  const latar = ['title-screen', 'homepage', 'sheriffs-office', 'interview-room', 'forensic-lab', 'courtroom', 'college-library', 'indoor-room', 'parking-lot-at-night', 'car-interior', 'halden-valley-map-1975'];
+
+  const bagian = [
+    ['Potret', [...potret]],
+    ['Foto lineup', [1, 2, 3, 4, 5, 6, 7, 8].map((i) => [A.filler(i), 'Filler ' + i])],
+    ['Ikon bukti', [...ikon]],
+    ['Latar', latar.map((n) => [A.bg(n), n]), 'lebar']
+  ];
+  const isi = document.getElementById('isi');
+  let total = 0, rusak = 0;
+  const tulis = () => { document.getElementById('jumlah').textContent = total + ' gambar, ' + rusak + ' gagal dimuat'; };
+  for (const [judul, daftar, lebar] of bagian) {
+    const h = document.createElement('h2'); h.textContent = judul + ' (' + daftar.length + ')';
+    const grid = document.createElement('div'); grid.className = 'grid ' + (lebar || '');
+    for (const [src, nama] of daftar) {
+      const f = document.createElement('figure'), img = new Image(), cap = document.createElement('figcaption');
+      img.onerror = () => { f.classList.add('rusak'); rusak++; tulis(); };
+      img.src = src; img.alt = nama; cap.textContent = nama;
+      f.append(img, cap); grid.append(f); total++;
+    }
+    isi.append(h, grid);
+  }
+  tulis();
+</script>
+</body>
+</html>

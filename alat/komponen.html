@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komponen · Case Files</title>
+<base href="../">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Special+Elite&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { margin: 0; padding: 24px 16px 60px; background: #1e1f24; color: #ece6da; font: 400 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1, h2 { font-family: "Special Elite", monospace; font-weight: 400; }
+  .deret { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .deret .ecard { width: 210px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Komponen</h1>
+  <h2>Tombol</h2>
+  <div class="deret">
+    <button class="btn primary">Aksi utama</button>
+    <button class="btn">Aksi biasa</button>
+    <button class="btn" disabled>Tidak aktif</button>
+    <button class="btn locked">Terkunci</button>
+  </div>
+  <h2>Kartu bukti</h2>
+  <div class="deret">
+    <div class="ecard"><div class="ecard-top"><span class="ecard-id">A01</span></div><div class="ecard-t">Kartu biasa</div></div>
+    <div class="ecard sel"><div class="ecard-top"><span class="ecard-id">A02</span></div><div class="ecard-t">Sedang dipilih</div></div>
+    <div class="ecard hint"><div class="ecard-top"><span class="ecard-id">A03</span></div><div class="ecard-t">Petunjuk</div></div>
+    <div class="ecard open"><div class="ecard-top"><span class="ecard-id">A04</span></div><div class="ecard-t">Terbuka</div><div class="ecard-x">Isi kartu tampil lengkap di sini.</div></div>
+  </div>
+  <h2>Tingkat kepercayaan</h2>
+  <div class="deret paper pad">
+    <span class="rel rel-h">High</span><span class="rel rel-m">Medium</span><span class="rel rel-l">Low</span><span class="rel rel-c">Context</span>
+  </div>
+  <h2>Mood</h2>
+  <div class="deret">
+    <span class="mood mood-calm">Mood: Calm</span><span class="mood mood-guarded">Mood: Guarded</span><span class="mood mood-nervous">Mood: Nervous</span><span class="mood mood-hostile">Mood: Hostile</span>
+  </div>
+  <h2>Cap</h2>
+  <div class="deret"><div class="stamp">CASE 75-031</div><div class="stamp small">DAY 1</div></div>
+</main>
+</body>
+</html>

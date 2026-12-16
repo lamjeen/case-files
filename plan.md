@@ -2,7 +2,7 @@
 
 Sumber utama: `docs/PRD.md`. Kalau file ini dan PRD berbeda, ikuti PRD, kecuali yang tercatat di bagian "Perubahan dari PRD".
 
-Status per 15 Desember 2026.
+Status per 16 Desember 2026, versi 1.0.
 
 ## Masalah dan tujuan
 

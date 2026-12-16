@@ -72,4 +72,4 @@ Tulis kebenarannya lebih dulu, petunjuknya terakhir. Pastikan:
 2. Cek di ukuran HP dan desktop.
 3. Laporkan yang tidak dites. Jangan menulis sudah dites kalau belum.
 
-Kode game versi 15 Desember 2026 sudah final. Jangan mengubah `engine.js`, `case-a.js`, `case-b.js`, `assets.js`, `art.js`, `style.css`, atau `index.html` tanpa permintaan langsung dari tim.
+Kode game versi 1.0 sudah final. Jangan mengubah `engine.js`, `case-a.js`, `case-b.js`, `assets.js`, `art.js`, `style.css`, atau `index.html` tanpa permintaan langsung dari tim.
